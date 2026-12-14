@@ -29,6 +29,7 @@ var FL=[
 ['03','Gym, Yoga, Sauna, Jacuzzi & Steam','Gym, yoga, sauna, jacuzzi and steam.',['gym.jpg']],
 ['02','Happiness Restaurant & Caf\u00e9','\u201cWe share happiness.\u201d Crafted drinks and food in a warm ambiance. Open 08:30 AM to 09:00 PM.',['odoo-cafe.jpg','cafe.jpg','cafe2.jpg']],
 ['01','Parking Ground','Ground-level parking and the tower entrance.',['tower-render.png']]];
+var SH=['Rooftop Space','The Cave Bar','Andaaz Dining','Corporate Lounge','Bar & Restaurant','Executive Dining','Private Suite','Members Lounge','Luxury Suite','Wellness','Kitchen','Event Space','Gym & Yoga','Happiness Caf\u00e9','Parking'];
 var ul=$('#slabs'),band=$('#band'),zones=$('#zones'),timg=$('#timg'),thumbs=$('#thumbs'),cur=0,ph=0,timer;
 function show(n){var f=FL[cur],list=f[3];ph=(n+list.length)%list.length;timg.classList.remove('on');var src=P+list[ph];var t=new Image();t.onload=function(){timg.src=src;timg.classList.add('on')};t.onerror=function(){timg.removeAttribute('src')};t.src=src;
  thumbs.querySelectorAll('img').forEach(function(im,j){im.classList.toggle('on',j===ph)});$('#cnt').textContent=(ph+1)+' / '+list.length;}
@@ -39,7 +40,7 @@ function pick(i,scroll){cur=i;var f=FL[i];ul.querySelectorAll('li').forEach(func
  show(0);auto();if(scroll&&matchMedia('(max-width:900px)').matches)$('#stage').scrollIntoView({behavior:'smooth',block:'center'})}
 function auto(){clearInterval(timer);if(FL[cur][3].length>1)timer=setInterval(function(){show(ph+1)},4500)}
 FL.forEach(function(f,i){var go=function(){pick(i,true)},hv=function(){if(matchMedia('(hover:hover)').matches&&cur!==i)pick(i)};
- var li=document.createElement('li');li.innerHTML='<b>'+f[0]+'</b><span>'+f[1].split(' \u00b7 ')[0]+'</span>';li.onclick=go;li.onmouseenter=hv;ul.appendChild(li);
+ var li=document.createElement('li');li.innerHTML='<b>'+f[0]+'</b><span>'+SH[i]+'</span>';li.onclick=go;li.onmouseenter=hv;ul.appendChild(li);
  var z=document.createElement('li');z.title='Floor '+f[0]+': '+f[1].split(' \u00b7 ')[0];z.onclick=go;z.onmouseenter=hv;zones.appendChild(z)});
 $('#prev').onclick=function(){show(ph-1);auto()};$('#next').onclick=function(){show(ph+1);auto()};
 pick(1);

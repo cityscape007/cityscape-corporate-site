@@ -61,12 +61,26 @@
   <div class="wrap">
     <p class="eyebrow center">02 · The building</p>
     <h2 class="center">Embrace the heights of <em>luxury</em></h2>
-    <p class="sub center">Tap a floor to see what lives there.</p>
-    <div class="tower">
-      <div class="t-left reveal"><div class="frame"><img loading="lazy" src="/images/tower-cutaway.png" alt="Cityscape Tower cutaway architecture"></div><p class="cap">Architectural cutaway of Cityscape Tower</p></div>
-      <div class="t-right">
-        <ul class="floors" id="floors"></ul>
-        <div class="fpanel" id="fpanel"><div class="fimg" id="fimg"></div><div class="ftxt"><b id="fnum"></b><h3 id="fname"></h3><p id="fdesc"></p></div></div>
+    <p class="sub center">Tap any floor of the tower to see its photos.</p>
+    <div class="tw">
+      <div class="tw-tower reveal">
+        <div class="spire"></div>
+        <div class="crown">Cityscape Tower</div>
+        <div class="shaft"><ol id="slabs"></ol><i class="car" id="car"></i></div>
+        <div class="plinth"></div>
+        <button class="brochure" id="brochureBtn" type="button">View brochure cutaway</button>
+      </div>
+      <div class="tw-view" id="view">
+        <div class="stage" id="stage">
+          <img id="timg" alt="">
+          <div class="shade"></div>
+          <div class="stag"><b id="fnum"></b><h3 id="fname"></h3></div>
+          <button class="nv prev" id="prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <button class="nv next" id="next" type="button" aria-label="Next photo">&#8250;</button>
+          <span class="cnt" id="cnt"></span>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+        <p class="fdesc" id="fdesc"></p>
       </div>
     </div>
   </div>

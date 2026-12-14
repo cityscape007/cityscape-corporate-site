@@ -11,27 +11,42 @@ var map={top:'G',about:'1',tower:'3',venues:'4',leadership:'12',gallery:'14',con
 var links=document.querySelectorAll('#lift a'),fno=$('#floorNo');
 var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.t===id)})}})},{rootMargin:'-45% 0px -50% 0px'});
 ['top','about','tower','venues','leadership','gallery','contact'].forEach(function(id){so.observe(document.getElementById(id))});
-/* tower floors (from the Cityscape brochure) */
-var F=[
-['14th','The Cave Bar','A refined, elegant bar at the top of the tower with an exclusive atmosphere for our guests.','/images/cave.jpg'],
-['13th','Aandaaz Fine Dining','Multi-cuisine fine dining with a distinctive character.','/images/dining.jpg'],
-['12th','Corporate Lounge','Sky-level lounge for board meetings, workshops, presentations and intimate dinners. Up to 40 guests.','/images/lounge-2.jpeg'],
-['11th','Member’s Lounge','The members’ lounge floor for relaxed gatherings.','/images/library.jpg'],
-['10th','Member’s Premium Suite','Premium suites on the members’ floors.','/images/suite.png'],
-['9th','Member’s Presidential Suite','Presidential suites on the members’ floors.','/images/suite.png'],
-['8th','Member’s Executive Suite','Executive suites on the members’ floors.','/images/room.jpg'],
-['5th','Woman Entrepreneur Lounge','A lounge created for women entrepreneurs.',''],
-['4th','Happiness & Aandaaz Lounge · The Grand Lounge','Home of The Grand Lounge, our multipurpose event space for up to 150 guests.','/images/grand-lounge.jpg'],
-['3rd','Gym, Spa & Yoga','Gym, sauna, spa, grooming salon, yoga, acupuncture and acupressure.','/images/gym.jpg'],
-['1st','Happiness Café','“We share happiness.” Crafted drinks and food in a warm, dim ambiance.','/images/cafe.jpg']];
-var ul=$('#floors');
-function pick(i){ul.querySelectorAll('li').forEach(function(l,j){l.classList.toggle('on',i===j)});var f=F[i];$('#fnum').textContent=f[0]+' floor';$('#fname').textContent=f[1];$('#fdesc').textContent=f[2];$('#fimg').style.backgroundImage=f[3]?'url("'+f[3]+'")':'none'}
-F.forEach(function(f,i){var li=document.createElement('li');li.innerHTML='<b>'+f[0]+'</b><span>'+f[1].split(' · ')[0]+'</span>';li.onclick=function(){pick(i)};li.onmouseenter=function(){if(matchMedia('(hover:hover)').matches)pick(i)};ul.appendChild(li)});
-pick(0);
+/* tower floors (Odoo "Explore Every Floor" list) */
+var P='/images/';
+var FL=[
+['15','Exclusive Rooftop Space','An open-sky rooftop space at the very top of Cityscape Tower.',['odoo-cave-terrace.jpg','terrace.jpg']],
+['14','The Cave Bar','Private booths, skyline sofas, bottle-keep lockers and hosted tastings, high above Gulshan.',['odoo-cave-bar.jpg','odoo-cave-cavern.jpg','odoo-cave-neon.jpg','odoo-cave-booths.jpg','odoo-cave-sofas.jpg','odoo-cave-tunnel.jpg','cave.jpg']],
+['13','Andaaz Fine Dining','Multi-cuisine fine dining with a chef\u2019s table and a private dining room for guests.',['odoo-andaaz.jpg','dining.jpg']],
+['12','Corporate Lounge','The Sky Lounge: boardroom table, executive seating and AV for meetings, workshops and presentations. Up to 40 guests.',['odoo-sky-lounge.jpg','odoo-boardroom.jpg','odoo-exec-seating.jpg','odoo-presentation.jpg','odoo-details.jpg','lounge-2.jpeg','lounge-12.jpeg']],
+['11','Bar & Restaurant','The bar and restaurant floor of the tower.',['botanist.jpg']],
+['10','Executive Dining','The executive dining floor.',['steak.jpeg','dining.jpg']],
+['09','Private Suite & Lounge','Private suite and lounge for members.',['suite.png']],
+['08','Members Lounge','The members\u2019 lounge for relaxed gatherings.',['library.jpg']],
+['07','Premium Luxury Suite','Premium luxury suites for members.',['room.jpg']],
+['06','Wellness (Nirvana)','Yoga, acupuncture, acupressure and consultation, for body and mind.',['spa.jpg']],
+['05','Kitchen','The tower\u2019s kitchen floor.',['cafe2.jpg']],
+['04','Event Space \u00b7 The Grand Lounge','Our multipurpose event space for up to 150 guests: aquarium wall, welcome sofa and one open floor.',['grand-lounge.jpg','odoo-welcome-sofa.jpg','odoo-aquarium.jpg','odoo-open-floor.jpg','odoo-lounge-seating.jpg']],
+['03','Gym, Yoga, Sauna, Jacuzzi & Steam','Gym, yoga, sauna, jacuzzi and steam.',['gym.jpg']],
+['02','Happiness Restaurant & Caf\u00e9','\u201cWe share happiness.\u201d Crafted drinks and food in a warm ambiance. Open 08:30 AM to 09:00 PM.',['odoo-cafe.jpg','cafe.jpg','cafe2.jpg']],
+['01','Parking Ground','Ground-level parking and the tower entrance.',['tower-render.png']]];
+var ul=$('#slabs'),car=$('#car'),timg=$('#timg'),thumbs=$('#thumbs'),cur=0,ph=0,timer;
+function show(n){var f=FL[cur],list=f[3];ph=(n+list.length)%list.length;timg.classList.remove('on');var src=P+list[ph];var t=new Image();t.onload=function(){timg.src=src;timg.classList.add('on')};t.onerror=function(){timg.removeAttribute('src')};t.src=src;
+ thumbs.querySelectorAll('img').forEach(function(im,j){im.classList.toggle('on',j===ph)});$('#cnt').textContent=(ph+1)+' / '+list.length;}
+function pick(i,scroll){cur=i;var f=FL[i];ul.querySelectorAll('li').forEach(function(l,j){l.classList.toggle('on',i===j)});
+ car.style.top=ul.children[i].offsetTop+'px';$('#fnum').textContent='FLOOR '+f[0];$('#fname').textContent=f[1];$('#fdesc').textContent=f[2];
+ thumbs.innerHTML='';f[3].forEach(function(p,j){var im=new Image();im.src=P+p;im.alt='';im.onclick=function(){show(j);auto()};thumbs.appendChild(im)});
+ $('#prev').style.display=$('#next').style.display=$('#cnt').style.display=f[3].length>1?'':'none';
+ show(0);auto();if(scroll&&matchMedia('(max-width:900px)').matches)$('#stage').scrollIntoView({behavior:'smooth',block:'center'})}
+function auto(){clearInterval(timer);if(FL[cur][3].length>1)timer=setInterval(function(){show(ph+1)},4500)}
+FL.forEach(function(f,i){var w=i>=11?100:62+(i/10)*30;var li=document.createElement('li');li.style.width=w+'%';li.innerHTML='<b>'+f[0]+'</b><span>'+f[1].split(' \u00b7 ')[0]+'</span>';li.onclick=function(){pick(i,true)};li.onmouseenter=function(){if(matchMedia('(hover:hover)').matches&&cur!==i)pick(i)};ul.appendChild(li)});
+$('#prev').onclick=function(){show(ph-1);auto()};$('#next').onclick=function(){show(ph+1);auto()};
+pick(1);
+addEventListener('resize',function(){car.style.top=ul.children[cur].offsetTop+'px'});
 /* gallery */
 var imgs=['lounge-3.jpeg','cafe.jpg','lounge-7.jpeg','terrace.jpg','lounge-1.jpeg','dining.jpg','gym.jpg','lounge-10.jpeg','spa.jpg','cafe2.jpg','lounge-4.jpeg','steak.jpeg','lounge-12.jpeg','tower-render.png'];
 var g=$('#grid'),lb=document.createElement('div');lb.id='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
 imgs.forEach(function(p){var s='/images/'+p,i=new Image();i.loading='lazy';i.src=s;i.alt='Cityscape Lifestyle';i.onclick=function(){lb.firstChild.src=s;lb.classList.add('on')};i.onerror=function(){i.remove()};g.appendChild(i)});
 lb.onclick=function(){lb.classList.remove('on')};
+$('#brochureBtn').onclick=function(){lb.firstChild.src='/images/tower-cutaway.png';lb.classList.add('on')};
 $('#form').onsubmit=function(e){e.preventDefault();var f=e.target;var b='Name: '+f.name.value+'\nPhone: '+f.phone.value+'\nEmail: '+f.email.value+'\n\n'+f.msg.value;location.href='mailto:info@cityscapelifestyle.com?subject='+encodeURIComponent('Website enquiry')+'&body='+encodeURIComponent(b)};
 })();

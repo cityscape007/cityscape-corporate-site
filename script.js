@@ -29,19 +29,20 @@ var FL=[
 ['03','Gym, Yoga, Sauna, Jacuzzi & Steam','Gym, yoga, sauna, jacuzzi and steam.',['gym.jpg']],
 ['02','Happiness Restaurant & Caf\u00e9','\u201cWe share happiness.\u201d Crafted drinks and food in a warm ambiance. Open 08:30 AM to 09:00 PM.',['odoo-cafe.jpg','cafe.jpg','cafe2.jpg']],
 ['01','Parking Ground','Ground-level parking and the tower entrance.',['tower-render.png']]];
-var ul=$('#slabs'),car=$('#car'),timg=$('#timg'),thumbs=$('#thumbs'),cur=0,ph=0,timer;
+var ul=$('#slabs'),band=$('#band'),zones=$('#zones'),timg=$('#timg'),thumbs=$('#thumbs'),cur=0,ph=0,timer;
 function show(n){var f=FL[cur],list=f[3];ph=(n+list.length)%list.length;timg.classList.remove('on');var src=P+list[ph];var t=new Image();t.onload=function(){timg.src=src;timg.classList.add('on')};t.onerror=function(){timg.removeAttribute('src')};t.src=src;
  thumbs.querySelectorAll('img').forEach(function(im,j){im.classList.toggle('on',j===ph)});$('#cnt').textContent=(ph+1)+' / '+list.length;}
 function pick(i,scroll){cur=i;var f=FL[i];ul.querySelectorAll('li').forEach(function(l,j){l.classList.toggle('on',i===j)});
- car.style.top=ul.children[i].offsetTop+'px';$('#fnum').textContent='FLOOR '+f[0];$('#fname').textContent=f[1];$('#fdesc').textContent=f[2];
+ band.style.top=(6+i*5.8)+'%';$('#fnum').textContent='FLOOR '+f[0];$('#fname').textContent=f[1];$('#fdesc').textContent=f[2];
  thumbs.innerHTML='';f[3].forEach(function(p,j){var im=new Image();im.src=P+p;im.alt='';im.onclick=function(){show(j);auto()};thumbs.appendChild(im)});
  $('#prev').style.display=$('#next').style.display=$('#cnt').style.display=f[3].length>1?'':'none';
  show(0);auto();if(scroll&&matchMedia('(max-width:900px)').matches)$('#stage').scrollIntoView({behavior:'smooth',block:'center'})}
 function auto(){clearInterval(timer);if(FL[cur][3].length>1)timer=setInterval(function(){show(ph+1)},4500)}
-FL.forEach(function(f,i){var w=i>=11?100:62+(i/10)*30;var li=document.createElement('li');li.style.width=w+'%';li.innerHTML='<b>'+f[0]+'</b><span>'+f[1].split(' \u00b7 ')[0]+'</span>';li.onclick=function(){pick(i,true)};li.onmouseenter=function(){if(matchMedia('(hover:hover)').matches&&cur!==i)pick(i)};ul.appendChild(li)});
+FL.forEach(function(f,i){var go=function(){pick(i,true)},hv=function(){if(matchMedia('(hover:hover)').matches&&cur!==i)pick(i)};
+ var li=document.createElement('li');li.innerHTML='<b>'+f[0]+'</b><span>'+f[1].split(' \u00b7 ')[0]+'</span>';li.onclick=go;li.onmouseenter=hv;ul.appendChild(li);
+ var z=document.createElement('li');z.title='Floor '+f[0]+': '+f[1].split(' \u00b7 ')[0];z.onclick=go;z.onmouseenter=hv;zones.appendChild(z)});
 $('#prev').onclick=function(){show(ph-1);auto()};$('#next').onclick=function(){show(ph+1);auto()};
 pick(1);
-addEventListener('resize',function(){car.style.top=ul.children[cur].offsetTop+'px'});
 /* gallery */
 var imgs=['lounge-3.jpeg','cafe.jpg','lounge-7.jpeg','terrace.jpg','lounge-1.jpeg','dining.jpg','gym.jpg','lounge-10.jpeg','spa.jpg','cafe2.jpg','lounge-4.jpeg','steak.jpeg','lounge-12.jpeg','tower-render.png'];
 var g=$('#grid'),lb=document.createElement('div');lb.id='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);

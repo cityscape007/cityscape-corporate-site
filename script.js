@@ -10,7 +10,11 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 var map={top:'G',about:'1',tower:'3',venues:'4',leadership:'12',gallery:'14',contact:'R'};
 var links=document.querySelectorAll('#lift a'),fno=$('#floorNo');
 var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.t===id)})}})},{rootMargin:'-45% 0px -50% 0px'});
-['top','about','tower','venues','leadership','gallery','contact'].forEach(function(id){so.observe(document.getElementById(id))});
+['top','about','tower','venues','leadership','gallery','contact'].forEach(function(id){var el=document.getElementById(id);if(el&&links.length)so.observe(el)});
+/* photo lightbox */
+var lb=document.createElement('div');lb.id='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);lb.onclick=function(){lb.classList.remove('on')};
+function zoom(s){lb.firstChild.src=s;lb.classList.add('on')}
+document.querySelectorAll('.strip img').forEach(function(i){i.onclick=function(){zoom(i.src)}});
 /* tower floors (Odoo "Explore Every Floor" list) */
 var P='/images/';
 var FL=[
@@ -30,6 +34,7 @@ var FL=[
 ['02','Happiness Restaurant & Caf\u00e9','\u201cWe share happiness.\u201d Crafted drinks and food in a warm ambiance. Open 08:30 AM to 09:00 PM.',['odoo-cafe.jpg','cafe.jpg','cafe2.jpg']],
 ['01','Parking Ground','Ground-level parking and the tower entrance.',['tower-render.png']]];
 var SH=['Rooftop Space','The Cave Bar','Andaaz Dining','Corporate Lounge','Bar & Restaurant','Executive Dining','Private Suite','Members Lounge','Luxury Suite','Wellness','Kitchen','Event Space','Gym & Yoga','Happiness Caf\u00e9','Parking'];
+if($('#slabs')){
 var ul=$('#slabs'),band=$('#band'),zones=$('#zones'),timg=$('#timg'),thumbs=$('#thumbs'),cur=0,ph=0,timer;
 function show(n){var f=FL[cur],list=f[3];ph=(n+list.length)%list.length;timg.classList.remove('on');var src=P+list[ph];var t=new Image();t.onload=function(){timg.src=src;timg.classList.add('on')};t.onerror=function(){timg.removeAttribute('src')};t.src=src;
  thumbs.querySelectorAll('img').forEach(function(im,j){im.classList.toggle('on',j===ph)});$('#cnt').textContent=(ph+1)+' / '+list.length;}
@@ -44,11 +49,11 @@ FL.forEach(function(f,i){var go=function(){pick(i,true)},hv=function(){if(matchM
  var z=document.createElement('li');z.title='Floor '+f[0]+': '+f[1].split(' \u00b7 ')[0];z.onclick=go;z.onmouseenter=hv;zones.appendChild(z)});
 $('#prev').onclick=function(){show(ph-1);auto()};$('#next').onclick=function(){show(ph+1);auto()};
 pick(FL.length-1);
+$('#brochureBtn').onclick=function(){zoom('/images/tower-cutaway.png')};
+}
 /* gallery */
 var imgs=['lounge-3.jpeg','cafe.jpg','lounge-7.jpeg','terrace.jpg','lounge-1.jpeg','dining.jpg','gym.jpg','lounge-10.jpeg','spa.jpg','cafe2.jpg','lounge-4.jpeg','steak.jpeg','lounge-12.jpeg','tower-render.png'];
-var g=$('#grid'),lb=document.createElement('div');lb.id='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
-imgs.forEach(function(p){var s='/images/'+p,i=new Image();i.loading='lazy';i.src=s;i.alt='Cityscape Lifestyle';i.onclick=function(){lb.firstChild.src=s;lb.classList.add('on')};i.onerror=function(){i.remove()};g.appendChild(i)});
-lb.onclick=function(){lb.classList.remove('on')};
-$('#brochureBtn').onclick=function(){lb.firstChild.src='/images/tower-cutaway.png';lb.classList.add('on')};
-$('#form').onsubmit=function(e){e.preventDefault();var f=e.target;var b='Name: '+f.name.value+'\nPhone: '+f.phone.value+'\nEmail: '+f.email.value+'\n\n'+f.msg.value;location.href='mailto:info@cityscapelifestyle.com?subject='+encodeURIComponent('Website enquiry')+'&body='+encodeURIComponent(b)};
+var g=$('#grid');
+if(g)imgs.forEach(function(p){var s='/images/'+p,i=new Image();i.loading='lazy';i.src=s;i.alt='Cityscape Lifestyle';i.onclick=function(){zoom(s)};i.onerror=function(){i.remove()};g.appendChild(i)});
+if($('#form'))$('#form').onsubmit=function(e){e.preventDefault();var f=e.target;var b='Name: '+f.name.value+'\nPhone: '+f.phone.value+'\nEmail: '+f.email.value+'\n\n'+f.msg.value;location.href='mailto:info@cityscapelifestyle.com?subject='+encodeURIComponent('Website enquiry')+'&body='+encodeURIComponent(b)};
 })();

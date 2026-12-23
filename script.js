@@ -43,7 +43,7 @@ FL.forEach(function(f,i){var go=function(){pick(i,true)},hv=function(){if(matchM
  var li=document.createElement('li');li.innerHTML='<b>'+f[0]+'</b><span>'+SH[i]+'</span>';li.onclick=go;li.onmouseenter=hv;ul.appendChild(li);
  var z=document.createElement('li');z.title='Floor '+f[0]+': '+f[1].split(' \u00b7 ')[0];z.onclick=go;z.onmouseenter=hv;zones.appendChild(z)});
 $('#prev').onclick=function(){show(ph-1);auto()};$('#next').onclick=function(){show(ph+1);auto()};
-pick(1);
+pick(FL.length-1);
 /* gallery */
 var imgs=['lounge-3.jpeg','cafe.jpg','lounge-7.jpeg','terrace.jpg','lounge-1.jpeg','dining.jpg','gym.jpg','lounge-10.jpeg','spa.jpg','cafe2.jpg','lounge-4.jpeg','steak.jpeg','lounge-12.jpeg','tower-render.png'];
 var g=$('#grid'),lb=document.createElement('div');lb.id='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
